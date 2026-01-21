@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국민취업지원제도 자가진단</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d7a;
+            --secondary: #2c7ab8;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            
+            /* Responsive sizing variables */
+            --base-size: clamp(14px, 2vw, 18px);
+            --spacing-xs: clamp(0.5rem, 1vw, 0.75rem);
+            --spacing-sm: clamp(0.75rem, 1.5vw, 1rem);
+            --spacing-md: clamp(1rem, 2vw, 1.5rem);
+            --spacing-lg: clamp(1.5rem, 3vw, 2rem);
+            --spacing-xl: clamp(2rem, 4vw, 3rem);
+            --border-radius-sm: clamp(8px, 1.5vw, 12px);
+            --border-radius-md: clamp(12px, 2vw, 16px);
+            --border-radius-lg: clamp(16px, 3vw, 24px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--base-size);
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: var(--spacing-lg) var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: min(90vw, 900px);
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 clamp(10px, 3vw, 20px) clamp(30px, 5vw, 60px) rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: clamp(4px, 0.8vw, 6px);
+            background: var(--bg-gradient);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 50px;
+            font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .questions-container {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            box-shadow: 0 clamp(10px, 3vw, 20px) clamp(30px, 5vw, 60px) rgba(0, 0, 0, 0.15);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .question {
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--border);
+            animation: slideIn 0.5s ease-out backwards;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .question:nth-child(1) { animation-delay: 0.1s; }
+        .question:nth-child(2) { animation-delay: 0.15s; }
+        .question:nth-child(3) { animation-delay: 0.2s; }
+        .question:nth-child(4) { animation-delay: 0.25s; }
+        .question:nth-child(5) { animation-delay: 0.3s; }
+        .question:nth-child(6) { animation-delay: 0.35s; }
+        .question:nth-child(7) { animation-delay: 0.4s; }
+        .question:nth-child(8) { animation-delay: 0.45s; }
+        .question:nth-child(9) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--bg-gradient);
+            color: white;
+            width: clamp(35px, 6vw, 40px);
+            height: clamp(35px, 6vw, 40px);
+            border-radius: 50%;
+            text-align: center;
+            line-height: clamp(35px, 6vw, 40px);
+            font-weight: 700;
+            margin-right: var(--spacing-md);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+        }
+
+        .question-text {
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .option {
+            position: relative;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .option label {
+            display: block;
+            padding: var(--spacing-md) var(--spacing-md);
+            background: #f9fafb;
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+            font-weight: 500;
+        }
+
+        .option label:hover {
+            background: #f3f4f6;
+            border-color: var(--secondary);
+            transform: translateX(clamp(3px, 0.5vw, 5px));
+        }
+
+        .option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transform: translateX(clamp(3px, 0.5vw, 5px));
+        }
+
+        .warning {
+            background: #fef3c7;
+            border-left: clamp(3px, 0.5vw, 4px) solid var(--accent);
+            padding: var(--spacing-md) var(--spacing-md);
+            margin-top: var(--spacing-md);
+            border-radius: var(--border-radius-sm);
+            color: #92400e;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .warning.show {
+            display: block;
+        }
+
+        .result-container {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            box-shadow: 0 clamp(10px, 3vw, 20px) clamp(30px, 5vw, 60px) rgba(0, 0, 0, 0.15);
+            text-align: center;
+            display: none;
+            animation: scaleUp 0.5s ease-out;
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: var(--spacing-md);
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .result-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .result-message {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .result-type1 {
+            border-top: clamp(4px, 0.8vw, 6px) solid var(--success);
+        }
+
+        .result-type1 .result-icon {
+            color: var(--success);
+        }
+
+        .result-type1 .result-title {
+            color: var(--success);
+        }
+
+        .result-type2 {
+            border-top: clamp(4px, 0.8vw, 6px) solid var(--accent);
+        }
+
+        .result-type2 .result-icon {
+            color: var(--accent);
+        }
+
+        .result-type2 .result-title {
+            color: var(--accent);
+        }
+
+        .result-ineligible {
+            border-top: clamp(4px, 0.8vw, 6px) solid var(--danger);
+        }
+
+        .result-ineligible .result-icon {
+            color: var(--danger);
+        }
+
+        .result-ineligible .result-title {
+            color: var(--danger);
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            max-width: min(300px, 80vw);
+            margin: var(--spacing-lg) auto 0;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: var(--spacing-md);
+        }
+
+        .btn-reset:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .income-table {
+            margin: var(--spacing-lg) 0;
+            background: #f9fafb;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+        }
+
+        .income-table h3 {
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+        }
+
+        .income-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+        }
+
+        .income-table th,
+        .income-table td {
+            padding: var(--spacing-sm);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .income-table th {
+            background: var(--bg-gradient);
+            color: white;
+            font-weight: 600;
+            font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+        }
+
+        .income-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: var(--spacing-xl);
+            font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+            opacity: 0.9;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Tablet and Mobile specific adjustments */
+        @media (max-width: 1024px) {
+            body {
+                padding: var(--spacing-md) var(--spacing-xs);
+            }
+            
+            .question-text {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .question-number {
+                margin-bottom: var(--spacing-xs);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 95vw;
+            }
+            
+            .income-table {
+                overflow-x: auto;
+            }
+            
+            .income-table table {
+                min-width: 600px;
+            }
+            
+            h1 br {
+                display: none;
+            }
+            
+            .subtitle br {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .option label {
+                word-break: keep-all;
+                line-height: 1.6;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .btn-calculate,
+            .btn-reset {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>국민취업지원제도<br>자가진단 체크리스트</h1>
+            <p class="subtitle">SBS아카데미컴퓨터아트학원과 함께하는<br>일생일대 취업이룸 국비지원</p>
+            <div class="info-badge">✓ 답변을 선택하면 자동으로 결과가 계산됩니다</div>
+            <div style="margin-top: 1rem; padding: 0.75rem; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; font-size: clamp(0.8rem, 1.6vw, 0.9rem); color: #92400e; font-weight: 500;">
+                ⚡ <strong>2026년 변경사항</strong> - I유형 구직촉진수당 60만원으로 인상!
+            </div>
+        </header>
+
+        <div class="questions-container">
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    <span>현재 본인의 연령대를 선택해주세요.</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-1" value="1">
+                        <label for="q1-1">1. 15세 미만</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-2" value="2">
+                        <label for="q1-2">2. 15세 - 17세</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-3" value="3">
+                        <label for="q1-3">3. 18세 - 34세</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-4" value="4">
+                        <label for="q1-4">4. 35세 - 64세</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q1">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    <span>최근 6개월 이내 실업급여 등 경제적 지원을 받는 국비지원제도를 받아보신 경험이 있으실까요?</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2-1" value="1">
+                        <label for="q2-1">1. 예</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2-2" value="2">
+                        <label for="q2-2">2. 아니오</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q2">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    <span>생계급여 및 기초수급 대상자에 해당되실까요?</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3-1" value="1">
+                        <label for="q3-1">1. 예</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3-2" value="2">
+                        <label for="q3-2">2. 아니오</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q3">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    <span>현재 주 30시간 이상 근무 중이신가요?</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4-1" value="1">
+                        <label for="q4-1">1. 예</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4-2" value="2">
+                        <label for="q4-2">2. 아니오</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q4">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    <span>최근 2년 이내 100일 또는 800시간 이상 취업경험이 있을까요?</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5-1" value="1">
+                        <label for="q5-1">1. 예</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5-2" value="2">
+                        <label for="q5-2">2. 아니오</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    <span>본인의 소득 여부를 선택해주세요.</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6-1" value="1">
+                        <label for="q6-1">1. 1인 가구 기준 중위소득 60% 이상의 소득이 있음</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6-2" value="2">
+                        <label for="q6-2">2. 없음</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q6">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    <span>주민등록 상에 함께 거주하고 있는 가구원수를 선택해주세요.</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7-1" value="1">
+                        <label for="q7-1">1. 1인</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7-2" value="2">
+                        <label for="q7-2">2. 2인</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7-3" value="3">
+                        <label for="q7-3">3. 3인</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7-4" value="4">
+                        <label for="q7-4">4. 4인</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7-5" value="5">
+                        <label for="q7-5">5. 5인</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Income Reference Table -->
+            <div class="income-table">
+                <h3>📊 2026년 기준 중위소득 기준표 (참고)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>1인가구</th>
+                            <th>2인가구</th>
+                            <th>3인가구</th>
+                            <th>4인가구</th>
+                            <th>5인가구</th>
+                            <th>6인가구</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>60%</strong></td>
+                            <td>1,692,397원</td>
+                            <td>2,821,181원</td>
+                            <td>3,624,768원</td>
+                            <td>4,286,527원</td>
+                            <td>4,987,435원</td>
+                            <td>5,646,928원</td>
+                        </tr>
+                        <tr>
+                            <td><strong>100%</strong></td>
+                            <td>2,564,238원</td>
+                            <td>4,270,027원</td>
+                            <td>5,487,891원</td>
+                            <td>6,494,738원</td>
+                            <td>7,556,719원</td>
+                            <td>8,555,952원</td>
+                        </tr>
+                        <tr>
+                            <td><strong>120%</strong></td>
+                            <td>3,077,086원</td>
+                            <td>5,124,032원</td>
+                            <td>6,585,469원</td>
+                            <td>7,793,686원</td>
+                            <td>9,068,062원</td>
+                            <td>10,267,142원</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    <span>2026년 기준 중위소득기준표에 따라 해당하는 소득을 선택해주세요.</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8-1" value="1">
+                        <label for="q8-1">1. 60% 이하</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8-2" value="2">
+                        <label for="q8-2">2. 100% 이하</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8-3" value="3">
+                        <label for="q8-3">3. 120% 이하</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8-4" value="4">
+                        <label for="q8-4">4. 120% 이상</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q8">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    <span>본인의 가구원 합산 재산을 선택하세요.</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9-1" value="1">
+                        <label for="q9-1">1. 5억원 이하</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9-2" value="2">
+                        <label for="q9-2">2. 5억원 초과</label>
+                    </div>
+                </div>
+                <div class="warning" id="warning-q9">❌ 국비지원 대상자가 아닙니다.</div>
+            </div>
+
+            <button class="btn-calculate" onclick="calculateResult()">결과 확인하기</button>
+        </div>
+
+        <div class="result-container" id="result">
+            <div class="result-icon" id="result-icon"></div>
+            <div class="result-title" id="result-title"></div>
+            <div class="result-message" id="result-message"></div>
+            <button class="btn-reset" onclick="resetForm()">다시 진단하기</button>
+        </div>
+
+        <footer>
+            <div style="background: rgba(255, 255, 255, 0.15); padding: var(--spacing-lg); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md); backdrop-filter: blur(10px);">
+                <h3 style="font-size: clamp(1rem, 2vw, 1.2rem); margin-bottom: var(--spacing-md); font-weight: 700;">📢 2026년 국민취업지원제도 주요 변경사항</h3>
+                <div style="text-align: left; line-height: 1.8; font-size: clamp(0.85rem, 1.6vw, 0.95rem);">
+                    <p style="margin-bottom: var(--spacing-sm);"><strong>✓ I유형 구직촉진수당 인상</strong></p>
+                    <p style="margin-left: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        - 변경 전: 월 최대 50만원 × 6개월 (총 300만원)<br>
+                        - <span style="color: #fbbf24; font-weight: 700;">변경 후: 월 최대 60만원 × 6개월 (총 360만원)</span>
+                    </p>
+                    <p style="margin-bottom: var(--spacing-sm);"><strong>✓ II유형 훈련참여지원수당 폐지</strong></p>
+                    <p style="margin-left: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        - 변경 전: 월 최대 284,000원 × 6개월<br>
+                        - 변경 후: 2026년 신청자부터 폐지<br>
+                        - 단, 취업성공 후 6개월 근속 시 지원되는 20만원은 유지
+                    </p>
+                </div>
+            </div>
+            <p style="font-size: clamp(0.8rem, 1.5vw, 0.9rem);">※ 이 자가진단은 참고용이며, 정확한 자격 확인은 관할 고용센터에 문의하시기 바랍니다.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Real-time validation
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const questionName = this.name;
+                const value = parseInt(this.value);
+                const warningId = 'warning-' + questionName;
+                const warning = document.getElementById(warningId);
+                
+                if (warning) {
+                    // Check conditions for each question
+                    let showWarning = false;
+                    
+                    switch(questionName) {
+                        case 'q1':
+                            showWarning = (value === 1 || value === 2);
+                            break;
+                        case 'q2':
+                        case 'q3':
+                        case 'q4':
+                        case 'q6':
+                            showWarning = (value === 1);
+                            break;
+                        case 'q8':
+                            showWarning = (value === 4);
+                            break;
+                        case 'q9':
+                            showWarning = (value === 2);
+                            break;
+                    }
+                    
+                    if (showWarning) {
+                        warning.classList.add('show');
+                    } else {
+                        warning.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        function calculateResult() {
+            // Get all answers
+            const q1 = parseInt(document.querySelector('input[name="q1"]:checked')?.value);
+            const q2 = parseInt(document.querySelector('input[name="q2"]:checked')?.value);
+            const q3 = parseInt(document.querySelector('input[name="q3"]:checked')?.value);
+            const q4 = parseInt(document.querySelector('input[name="q4"]:checked')?.value);
+            const q5 = parseInt(document.querySelector('input[name="q5"]:checked')?.value);
+            const q6 = parseInt(document.querySelector('input[name="q6"]:checked')?.value);
+            const q7 = parseInt(document.querySelector('input[name="q7"]:checked')?.value);
+            const q8 = parseInt(document.querySelector('input[name="q8"]:checked')?.value);
+            const q9 = parseInt(document.querySelector('input[name="q9"]:checked')?.value);
+
+            // Check if all questions are answered
+            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7 || !q8 || !q9) {
+                alert('모든 질문에 답변해주세요.');
+                return;
+            }
+
+            const resultContainer = document.getElementById('result');
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultMessage = document.getElementById('result-message');
+
+            // Check ineligibility conditions
+            const isIneligible = 
+                q1 === 1 || q1 === 2 ||
+                q2 === 1 ||
+                q3 === 1 ||
+                q4 === 1 ||
+                q6 === 1 ||
+                q8 === 4 ||
+                q9 === 2;
+
+            resultContainer.className = 'result-container show';
+
+            if (isIneligible) {
+                // Ineligible
+                resultContainer.classList.add('result-ineligible');
+                resultIcon.textContent = '❌';
+                resultTitle.textContent = '국비지원 대상자가 아닙니다';
+                resultMessage.innerHTML = '죄송합니다. 현재 입력하신 조건으로는 국민취업지원제도의 지원 대상이 아닙니다.<br><br>자세한 사항은 관할 고용센터에 문의하시기 바랍니다.';
+            } else {
+                // Check Type 1 conditions
+                const isType1 = 
+                    (q1 === 3 || q1 === 4) &&
+                    q8 === 1 &&
+                    q9 === 1 &&
+                    q6 !== 1;
+
+                if (isType1) {
+                    // Type 1 eligible
+                    resultContainer.classList.add('result-type1');
+                    resultIcon.textContent = '✅';
+                    resultTitle.textContent = 'I유형 지원 대상자입니다';
+                    resultMessage.innerHTML = '축하합니다! 국민취업지원제도 <strong>I유형</strong> 지원 대상자입니다.<br><br>' +
+                        '<strong>지원 내용:</strong><br>' +
+                        '• 구직촉진수당 최대 360만원 (60만원 × 6개월) <span style="color: #ef4444; font-weight: 700;">★ 2026년 인상</span><br>' +
+                        '• 취업지원서비스 제공<br>' +
+                        '• 직업훈련 참여 기회<br><br>' +
+                        '가까운 고용센터를 방문하여 신청하세요!';
+                } else {
+                    // Check Type 2 conditions
+                    const isType2 = 
+                        (q1 === 3 || q1 === 4) &&
+                        q5 === 2 &&
+                        q6 === 2 &&
+                        q7 >= 1;
+
+                    if (isType2) {
+                        // Type 2 eligible
+                        resultContainer.classList.add('result-type2');
+                        resultIcon.textContent = '⭐';
+                        resultTitle.textContent = 'II유형 지원 대상자입니다';
+                        resultMessage.innerHTML = '국민취업지원제도 <strong>II유형</strong> 지원 대상자입니다.<br><br>' +
+                            '<strong>지원 내용:</strong><br>' +
+                            '• 취업지원서비스 제공<br>' +
+                            '• 직업훈련 참여 기회<br>' +
+                            '• 취업성공 후 6개월 근속 시 훈련참여지원수당 20만원<br>' +
+                            '<span style="color: #6b7280; font-size: 0.9em;">※ 2026년부터 훈련참여지원수당(월 284,000원)은 폐지되었습니다.</span><br><br>' +
+                            '가까운 고용센터를 방문하여 신청하세요!';
+                    } else {
+                        // General eligible but needs verification
+                        resultContainer.classList.add('result-type2');
+                        resultIcon.textContent = '📋';
+                        resultTitle.textContent = '추가 확인이 필요합니다';
+                        resultMessage.innerHTML = '기본 조건을 충족하셨으나, 정확한 유형 판정을 위해서는 추가 확인이 필요합니다.<br><br>' +
+                            '가까운 고용센터를 방문하여 상담을 받으시기 바랍니다.';
+                    }
+                }
+            }
+
+            // Scroll to result
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.querySelectorAll('.warning').forEach(warning => {
+                warning.classList.remove('show');
+            });
+            document.getElementById('result').className = 'result-container';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
